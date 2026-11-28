@@ -332,14 +332,14 @@ local MIGRATIONS = {
                     PRIMARY KEY (id),
                     KEY idx_conv (conversation_id)
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
-            [[ALTER TABLE veyl_ph_contacts ADD COLUMN photo MEDIUMTEXT NULL]],
-            [[ALTER TABLE veyl_phone_voicemail ADD COLUMN audio MEDIUMTEXT NULL, ADD COLUMN seconds SMALLINT UNSIGNED NULL]],
+            [[ALTER TABLE veyl_ph_contacts ADD COLUMN IF NOT EXISTS photo MEDIUMTEXT NULL]],
+            [[ALTER TABLE veyl_phone_voicemail ADD COLUMN IF NOT EXISTS audio MEDIUMTEXT NULL, ADD COLUMN IF NOT EXISTS seconds SMALLINT UNSIGNED NULL]],
         },
     },
     {
         id = 'v2_008_flock_accounts',
         sql = {
-            [[ALTER TABLE veyl_phone_flock_profiles ADD COLUMN pass_hash VARCHAR(160) NULL]],
+            [[ALTER TABLE veyl_phone_flock_profiles ADD COLUMN IF NOT EXISTS pass_hash VARCHAR(160) NULL]],
             [[CREATE TABLE IF NOT EXISTS veyl_phone_flock_sessions (
                     citizenid VARCHAR(16) NOT NULL,
                     account VARCHAR(16) NOT NULL,
