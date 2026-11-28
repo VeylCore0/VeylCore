@@ -113,3 +113,25 @@ The workshop is LS Customs (Burton). The parts counter there is restricted to th
 - **Fake plates:** the `fake_plate` item (backroom bench) is used at the back of a vehicle you have keys to; the registered plate is hidden. *Remove fake plate* on the vehicle puts the real one back and returns the item. `exports.veyl_vehicles:GetRealPlate(entity)` gives the real plate.
 - **Sell / give:** target your own vehicle → *Sell / give vehicle*, pick a player standing next to it and a price (0 = gift). The buyer confirms and pays from the bank; ownership and keys move to them. Insurance does not transfer.
 - **Insurance:** the insurance office (Rockford Hills, `Insurance`) sells cover at $350 a week (up to 8 weeks at a time). An insured vehicle that is wrecked or abandoned goes to the impound **with no fee and fully repaired**. Police impounds are still charged. Column `insured_until` (migration `003_insurance`).
+
+## Dealership: test drives, financing and trade-ins
+
+At the Premium Deluxe Motorsport salesperson, pick a car and:
+
+- **Test drive:** a free, temporary copy of the car waits at the delivery bay for `TestDrive.Seconds` (3 minutes). You are put in the driver's seat, a countdown shows, and Backspace hands it back early. It is taken back when the time is up, when you wander more than `MaxDistance` from the showroom or when you disconnect, and you wait `CooldownSeconds` before the next one. It is never registered to you.
+- **Finance:** choose a down payment (10, 20, 30 or 50 %) and a number of payments (5, 10 or 20). You pay the down payment now and the rest in equal payments, one every `Finance.IntervalHours` real hours, taken from your **bank**. The extra cost is `InterestPerPayment` (1 %) of the financed amount per payment: $80,000 over 10 payments is $88,000, so ten payments of $8,800. Only cars from `MinPrice` ($20,000) can be financed and you can have `MaxLoans` (2) open at once. **My loans** shows what is left and lets you pay any amount or pay it all off (the car is then fully yours).
+- **Missed payments:** if the bank cannot pay, you are told and it is tried again after `RetryHours`. After `MaxMissed` (3) misses in a row the car is **repossessed**: it goes to the impound lot as *Repossessed* and the outstanding balance (up to the price) is the release fee. The loan is closed.
+- **While financed** a car cannot be sold to another player or traded in.
+- **Trade-in:** hand in a car that is parked in a garage (and not financed) for a share (`TradeIn.Percent`, 55 %) of its catalog price, lower for a damaged car (average of engine and body condition, never below `MinCondition`). The credit comes off the price before any financing. If the old car cannot be taken at the last moment, the sale is undone and nothing is charged.
+
+Everything is priced and charged by the server. The screen asks for a quote, shows the breakdown and sends the amount it expects; if that differs the purchase is refused and the screen updates. Each payment (and each early payment) has its own money operation id, so nothing is ever charged twice. Exports: `exports.veyl_dealership:HasLoan(ownedId)`; `veyl_vehicles` gained `GetOwnedVehicle` and `RemoveOwnedVehicle`.
+
+## Shared vehicles
+
+In a garage, **Share** on one of your vehicles lets players standing next to you use it: they see it in their own garage list (marked *Shared by you*), can take it out of any garage (it is spawned for its owner and they get its keys while it is out) and park it again. Up to `Sharing.MaxMembers` (4) people per vehicle. Only the owner can sell it, transfer it or release it from the impound lot, and the owner can remove anyone at any time; the borrower can also **Leave**. `Sharing.Enabled = false` switches it off. Table `veyl_garage_shares`.
+
+## Job garages
+
+`veyl_departments` now has garages for the civilian jobs as well as police and EMS: **mechanic** (LS Customs: flatbed, tow truck, utility truck), **tow** (tow yard), **taxi** (Downtown Cab Co.) and **delivery** (GoPostal depot). Same rules: on duty, one company vehicle each with keys, rank-locked vehicles by grade, taken back with *Return to garage* or when you go off duty. Edit or add jobs in `veyl_departments/config.lua`; the coordinates are starting values, so check them with `/vcoords`.
+
+Tests: the dealership logic (47 checks) and the sharing rules (21 checks) run against a real database; the screens have 19 browser checks. Not tested in game: the test drive itself (seating, the countdown, the leash), the repossession going into the impound lot, sharing keys on a live vehicle and the job garage coordinates.

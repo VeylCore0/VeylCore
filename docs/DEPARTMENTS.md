@@ -13,3 +13,7 @@ ensure veyl_departments   # after veyl_vehicles, veyl_inventory, veyl_interact a
 | **Return to garage** (target a department vehicle) | Within 25 m of your garage |
 
 Department vehicles are also returned when you go off duty or leave. Plates start with the department prefix (`LSPD`, `EMS`). Everything is in `config.lua`: vehicles and ranks, locker contents, locations.
+
+## Job garages
+
+The same menu now serves the civilian jobs too: mechanic, tow, taxi and delivery have a company garage (see `docs/VEHICLES.md`). Add more jobs under `Departments` in `config.lua` with a `garage` block and leave out `supplies`.

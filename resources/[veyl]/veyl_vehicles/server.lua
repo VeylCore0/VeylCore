@@ -260,6 +260,27 @@ Veyl.AsyncExport('GetOwnedVehicles', function(citizenid)
     return Veyl.Ok(list)
 end)
 
+--- GetOwnedVehicle(ownedId) -> Ok(public row + citizenid, ownerSlot). For resources that act for someone other than the owner (shared garages, trade-ins).
+Veyl.AsyncExport('GetOwnedVehicle', function(ownedId)
+    if not Veyl.Validate.int(ownedId, 1) then return Veyl.Err('INVALID_INPUT', 'Invalid vehicle') end
+    local r = MySQL.single.await([[SELECT id, citizenid, model, plate, label, state, garage, fuel, engine, body, impound_fee, impound_reason
+        FROM veyl_player_vehicles WHERE id = ?]], { ownedId })
+    if not r then return Veyl.Err('NOT_FOUND', 'Vehicle not found') end
+    local row = publicRow(r)
+    row.citizenid = r.citizenid
+    return Veyl.Ok(row)
+end)
+
+--- RemoveOwnedVehicle(citizenid, ownedId) -> Ok(). Deletes a vehicle that is parked in a garage (trade-ins). The row must belong to
+--- citizenid and be 'garaged' with no live instance, and the delete is one conditional statement, so it can only happen once.
+Veyl.AsyncExport('RemoveOwnedVehicle', function(citizenid, ownedId)
+    if not Veyl.Validate.str(citizenid, 1, 16) or not Veyl.Validate.int(ownedId, 1) then return Veyl.Err('INVALID_INPUT', 'Invalid vehicle') end
+    if ownedActive[ownedId] then return Veyl.Err('INVALID_STATE', 'That vehicle is out on the road') end
+    local n = MySQL.update.await("DELETE FROM veyl_player_vehicles WHERE id = ? AND citizenid = ? AND state = 'garaged'", { ownedId, citizenid })
+    if n ~= 1 then return Veyl.Err('INVALID_STATE', 'That vehicle is not parked in a garage') end
+    return Veyl.Ok()
+end)
+
 --- GetOwnedVehicleCoords(citizenid, ownedId) -> Ok({ x, y, z }) for the owner's vehicle while it is out on the road.
 Veyl.AsyncExport('GetOwnedVehicleCoords', function(citizenid, ownedId)
     if not Veyl.Validate.int(ownedId, 1) then return Veyl.Err('INVALID_INPUT', 'Invalid vehicle') end

@@ -80,6 +80,7 @@ The phone is being rebuilt from the ground up on a new base.
 - ✅ **New phone screen:** a tall phone with a Dynamic Island for calls, a glass home screen, a notification centre with quick settings, dark and light themes, wallpapers, accent colours and phone cases. Phone, Messages, Contacts (with sharing your number to people next to you), Mail, App Store, Settings, Calculator and Clock are built.
 - ✅ **Apps are back with new designs:** Bank (send money, history), Garage (with valet), Maps (places, saved spots, live location sharing), Services (police, EMS, mechanic, taxi requests and a queue for the people on duty), Jobs (clock in, job board, applications), Bills (pay invoices and fines, standing orders, credit score), Camera and Gallery, Music (live-generated stations, play out loud), News, Racing (record tracks, host and join races), Flock, Marketplace, Notes and Voicemail.
 - ✅ **Phone pictures and voice:** send a photo from your gallery in a message (the other side can open it and save it), give a contact a picture, and leave a recorded voicemail you can play back (30 seconds, or type one instead).
+- ✅ **Dealership and garages:** test drive any car for a few minutes, finance it (down payment, equal payments from your bank, repossession after missed ones), trade in a car for credit, share a vehicle with friends so they can take it out of any garage, and company garages for the mechanic, tow, taxi and delivery jobs.
 - ✅ **SIM cards:** buy a SIM card, right-click your phone in the inventory and open the SIM card tray to insert it or take the old one out. The SIM carries your number and contacts, so if you give your SIM to another player they get your number and contacts. No SIM means no calls, texts or online apps; notes, contacts and settings still work.
 - Apps from other parts of the city keep working: Apartments, Invoices, Boosting and the Silk Road.
 
@@ -100,7 +101,6 @@ The phone is being rebuilt from the ground up on a new base.
 
 ## 🔜 Then: finishing touches
 - **Customs:** test drives before you buy, a showroom, customer reviews, favourite mechanics, special-order parts, and lift and spray booth animations.
-- **Dealership:** test drives, financing and trade-ins; shared and job garages.
 
 ## 🔜 Then: housing and justice
 - **Housing:** houses and apartments to buy or rent across the city, keys, storage and furniture.

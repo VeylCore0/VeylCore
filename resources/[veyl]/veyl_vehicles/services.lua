@@ -167,6 +167,11 @@ Veyl.RegisterCallback('transferOffer', function(src, citizenid, netId, target, p
     local ownedId = exports.veyl_vehicles:GetOwnedVehicleIdFromEntity(entity)
     local row = ownedId and MySQL.single.await('SELECT id, plate, model, label FROM veyl_player_vehicles WHERE id = ? AND citizenid = ?', { ownedId, citizenid })
     if not row then return Veyl.Err('NO_PERMISSION', 'Only the registered owner can sell this vehicle') end
+    -- A car that is still being paid off belongs to the lender until it is paid.
+    if GetResourceState('veyl_dealership') == 'started' then
+        local okLoan, loan = pcall(function() return exports.veyl_dealership:HasLoan(ownedId) end)
+        if okLoan and loan then return Veyl.Err('INVALID_STATE', 'This vehicle is still being financed. Pay it off first.') end
+    end
     target = tonumber(target)
     local tcid = target and Veyl.GetCitizenId(target)
     if not tcid or target == src or distTo(target, entity) > 8.0 then return Veyl.Err('NOT_FOUND', 'The buyer must be next to the vehicle') end

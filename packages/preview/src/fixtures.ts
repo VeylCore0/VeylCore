@@ -193,7 +193,7 @@ export function appearanceOpen(mode: AppearanceMode, empty: boolean): Appearance
 // ---------------------------------------------------------------------------
 // Vehicles: garage, impound, dealership
 // ---------------------------------------------------------------------------
-import type { DealerOpen, GarageOpen, GarageVehicle } from '../../vehicle-ui/src/types';
+import type { DealerOpen, GarageOpen, GarageVehicle, Loan } from '../../vehicle-ui/src/types';
 
 const OWNED: GarageVehicle[] = [
   { id: 1, model: 'sultan', plate: 'VKX 4821', name: 'Sultan', brand: 'Karin', state: 'garaged', garage: 'legion', garageLabel: 'Legion Square Parking', fuel: 76, engine: 98, body: 91, impoundFee: 0, here: true, out: false },
@@ -201,6 +201,7 @@ const OWNED: GarageVehicle[] = [
   { id: 3, model: 'granger', plate: 'RDN 7710', name: 'Granger', brand: 'Declasse', state: 'garaged', garage: 'sandy', garageLabel: 'Sandy Shores Parking', fuel: 52, engine: 100, body: 100, impoundFee: 0, here: false, out: false },
   { id: 4, model: 'blista', plate: 'CWE 3355', name: 'Blista', brand: 'Dinka', state: 'impound', fuel: 34, engine: 12, body: 8, impoundFee: 500, impoundReason: 'destroyed', here: false, out: false },
   { id: 5, model: 'asea', plate: 'HPL 2047', name: 'Asea', brand: 'Declasse', state: 'out', garage: 'legion', fuel: 61, engine: 88, body: 77, impoundFee: 0, here: false, out: true },
+  { id: 6, model: 'baller', plate: 'JNS 5521', name: 'Baller', brand: 'Gallivanter', state: 'garaged', garage: 'legion', garageLabel: 'Legion Square Parking', fuel: 90, engine: 100, body: 96, impoundFee: 0, here: true, out: false, shared: true, ownerName: 'Jamie Cole' },
 ];
 
 export function garageOpen(kind: 'garage' | 'impound', empty: boolean): GarageOpen {
@@ -221,6 +222,15 @@ export function dealerOpen(empty: boolean): DealerOpen {
       v('bati', 'Bati 801', 'Pegassi', 24000, 'motorcycles'),
     ],
     balances: { cash: 420, bank: 152840 }, methods: ['cash', 'bank'], imagePath: '/vehicles',
+    finance: { minPrice: 20000, downPercents: [10, 20, 30, 50], terms: [5, 10, 20], interestPerPayment: 0.01, intervalHours: 24, maxMissed: 3, maxLoans: 2 },
+    tradeIns: empty ? [] : [
+      { id: 1, model: 'sultan', plate: 'VKX 4821', name: 'Karin Sultan', garageLabel: 'Legion Square Parking', value: 24750, condition: 96 },
+      { id: 2, model: 'faggio', plate: 'MTP 0193', name: 'Pegassi Faggio', garageLabel: 'Legion Square Parking', value: 750, condition: 52 },
+    ],
+    testDrive: { seconds: 180 },
+    loans: empty ? [] : [LOAN()],
   };
 }
+
+export const LOAN = (): Loan => ({ id: 1, ownedId: 9, model: 'tailgater', name: 'Obey Tailgater', plate: 'LNX 2210', price: 26000, financed: 20800, total: 22880, payment: 2288, balance: 18304, terms: 10, paid: 2, paymentsLeft: 8, missed: 0, nextDue: 0, status: 'active', inSeconds: 14 * 3600, maxMissed: 3 });
 

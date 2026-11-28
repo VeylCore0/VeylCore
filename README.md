@@ -47,8 +47,8 @@ A FiveM roleplay framework that should feel familiar to QBCore and QBox develope
 | `veyl_vehiclekeys` | Key grants, `L` to lock/unlock, key-required driving |
 | `veyl_fuel` | Server-side consumption, fuel stations, refuelling paid through core money |
 | `veyl_shops` | 24/7 stores: server prices, durable debit, item grant, refund/review reconciliation |
-| `veyl_garages` | 4 garages + impound lot: take out / park owned vehicles, paid impound release ([docs/VEHICLES.md](docs/VEHICLES.md)) |
-| `veyl_dealership` | Premium Deluxe Motorsport: catalog, confirmed purchase, ownership registration and delivery |
+| `veyl_garages` | 4 garages + impound lot: take out / park owned vehicles, share a vehicle with friends, paid impound release ([docs/VEHICLES.md](docs/VEHICLES.md)) |
+| `veyl_dealership` | Premium Deluxe Motorsport: catalog, test drives, financing with loans, trade-ins, confirmed purchase, registration and delivery |
 | `veyl_mechanic` | LS Customs: on-duty repairs that use parts, service invoices (`/invoices`, or the phone Invoices app) |
 | `veyl_production` | Drug production (weed, coca and mushrooms, crystal; botanical, field and supplier branches), replaces veyl_drugs: supply shops and buyer, gathering and field zones, supplier runs with a skill check, plants with care and quality, portable and laboratory workstations with timed queues, player-owned laboratories (buy, sell, transfer, upgrade, staff, access codes), progression, optional police raids. ([docs/PRODUCTION.md](docs/PRODUCTION.md)) |
 | `veyl_cartheft` | Car theft: ambient cars are locked; point a gun at a driver for the keys, or lockpick a parked car (tumbler minigame) and hotwire it (wiring minigame); random loot in the trunk and glovebox of cars nobody owns ([docs/CARTHEFT.md](docs/CARTHEFT.md)) |

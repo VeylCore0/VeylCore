@@ -275,6 +275,30 @@ function installHandler(screen: Screen, mode: Mode, inv: { current: InventoryOpe
       }
       case 'garage:takeOut': devEmit('garage:close'); return { ok: true, message: 'Vehicle ready (demo)' };
       case 'impound:takeOut': devEmit('garage:close'); return { ok: true, message: 'Released (demo)' };
+      case 'dealer:quote': {
+        const q = payload as { model: string; tradeIn?: number; finance?: { down: number; terms: number } };
+        const price = F.dealerOpen(false).vehicles.find((v) => v.model === q.model)?.price ?? 0;
+        const credit = q.tradeIn === 1 ? 24750 : q.tradeIn === 2 ? 750 : 0;
+        const after = Math.max(0, price - credit);
+        if (!q.finance) return { ok: true, data: { price, trade: credit, afterTrade: after, dueNow: after, financed: 0 } };
+        if (price < 20000) return { ok: false, code: 'UNAVAILABLE', message: 'Only cars from $20,000 can be financed' };
+        const down = Math.ceil(after * q.finance.down / 100), financed = after - down;
+        const payment = Math.ceil(Math.round(financed * (1 + 0.01 * q.finance.terms)) / q.finance.terms);
+        return { ok: true, data: { price, trade: credit, afterTrade: after, dueNow: down, financed, terms: q.finance.terms, payment, total: payment * q.finance.terms, interest: payment * q.finance.terms - financed, downPercent: q.finance.down, intervalHours: 24 } };
+      }
+      case 'dealer:testDrive': devEmit('dealer:close'); return { ok: true, message: 'Take it for a spin. You have 180 seconds. (demo)' };
+      case 'dealer:loans': return { ok: true, data: { loans: [F.LOAN()], balances: { cash: 420, bank: 152840 } } };
+      case 'dealer:loanPay': {
+        const p = payload as { amount: number | 'all' };
+        const l = F.LOAN(); const amount = p.amount === 'all' ? l.balance : Number(p.amount);
+        if (!(amount >= 1 && amount <= l.balance)) return { ok: false, code: 'INVALID_INPUT', message: 'Pay between $1 and $18,304' };
+        const left = l.balance - amount;
+        return { ok: true, message: left <= 0 ? 'LNX 2210 is paid off. It is all yours. (demo)' : `Paid $${amount}. (demo)`, data: { loans: left <= 0 ? [] : [{ ...l, balance: left, paymentsLeft: Math.ceil(left / l.payment) }], balances: { cash: 420, bank: 152840 - amount } } };
+      }
+      case 'garage:shares': return { ok: true, data: { members: [{ citizenid: 'ABC12345', name: 'Mia Torres' }], nearby: [{ id: 7, name: 'Jonas Reed' }, { id: 12, name: 'Riley Park' }], max: 4 } };
+      case 'garage:shareAdd': return { ok: true, message: 'Shared with them (demo)' };
+      case 'garage:shareRemove': return { ok: true, message: 'Access removed (demo)' };
+      case 'garage:shareLeave': return { ok: true, message: 'You gave up access to that vehicle (demo)' };
       case 'dealer:purchase': {
         const p = payload as { model: string; expectedPrice: number };
         if (p.model === 'banshee' && p.expectedPrice !== 99000) return { ok: false, code: 'PRICE_CHANGED', message: 'The price is now $99,000 (demo)', data: { price: 99000 } };

@@ -1,4 +1,4 @@
--- veyl_departments: vehicle garages and supply lockers for emergency services. On-duty members only.
+-- veyl_departments: vehicle garages and supply lockers for emergency services, and job garages for the civilian jobs. On-duty members only.
 -- grade = the lowest job grade allowed. Locations are for the base-game Mission Row PD and Pillbox Hill: move them
 -- to your MLOs if they differ.
 
@@ -50,6 +50,54 @@ DepartmentsConfig = {
                     { item = 'first_aid_kit', count = 3 },
                     { item = 'bandage', count = 10 },
                     { item = 'radio', count = 1 },
+                },
+            },
+        },
+
+        -- Job garages for the civilian jobs: the same menu, one company vehicle each (keys included), taken back by the Return to garage option
+        -- or when you go off duty. grade = the lowest job grade that may take it. No supplies locker here (leave out `supplies`).
+        -- These coordinates are starting values near each business: stand where the menu should be and use /vcoords (veyl_admin) to adjust.
+        mechanic = {
+            label = 'LS Customs', jobs = { 'mechanic' }, platePrefix = 'MECH',
+            garage = {
+                menu = vector3(-354.2, -128.4, 38.7),
+                spawn = vector4(-357.9, -122.4, 38.5, 160.0),
+                vehicles = {
+                    { model = 'flatbed', label = 'Flatbed Tow Truck', grade = 0 },
+                    { model = 'towtruck2', label = 'Tow Truck', grade = 0 },
+                    { model = 'utillitruck3', label = 'Utility Truck', grade = 1 },
+                },
+            },
+        },
+        tow = {
+            label = 'Tow Yard', jobs = { 'tow' }, platePrefix = 'TOW',
+            garage = {
+                menu = vector3(396.5, -1626.5, 29.3),
+                spawn = vector4(412.6, -1651.9, 29.3, 230.0),
+                vehicles = {
+                    { model = 'towtruck', label = 'Tow Truck', grade = 0 },
+                    { model = 'flatbed', label = 'Flatbed', grade = 0 },
+                },
+            },
+        },
+        taxi = {
+            label = 'Downtown Cab Co.', jobs = { 'taxi' }, platePrefix = 'CAB',
+            garage = {
+                menu = vector3(903.9, -163.9, 74.1),
+                spawn = vector4(908.6, -183.2, 74.3, 235.0),
+                vehicles = {
+                    { model = 'taxi', label = 'Taxi', grade = 0 },
+                },
+            },
+        },
+        delivery = {
+            label = 'GoPostal Depot', jobs = { 'delivery' }, platePrefix = 'POST',
+            garage = {
+                menu = vector3(76.0, 112.5, 81.17),
+                spawn = vector4(68.9, 118.5, 79.1, 158.0),
+                vehicles = {
+                    { model = 'speedo', label = 'Delivery Van', grade = 0 },
+                    { model = 'boxville2', label = 'Box Truck', grade = 1 },
                 },
             },
         },

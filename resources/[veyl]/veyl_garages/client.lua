@@ -44,6 +44,22 @@ RegisterNUICallback('takeOut', function(data, cb)
     end
 end)
 
+-- Sharing a vehicle: the page asks, the server checks the owner, the distance and the limit.
+local function relay(name)
+    return function(data, cb)
+        if not screen:isOpen() or type(data) ~= 'table' then return cb({ ok = false, code = 'INVALID_INPUT' }) end
+        CreateThread(function()
+            local target = data.target
+            if name == 'shareRemove' then target = type(target) == 'string' and target or nil else target = tonumber(target) end
+            reply(cb, Veyl.CallbackTimeout('veyl_garages', name, 15000, tonumber(data.ownedId), target))
+        end)
+    end
+end
+RegisterNUICallback('shares', relay('shares'))
+RegisterNUICallback('shareAdd', relay('shareAdd'))
+RegisterNUICallback('shareRemove', relay('shareRemove'))
+RegisterNUICallback('shareLeave', relay('shareLeave'))
+
 AddEventHandler('veyl_garages:open', function(args) if args then CreateThread(function() openPlace(args.id) end) end end)
 
 --- Nearest garage (not the impound lot) within park range of a position.

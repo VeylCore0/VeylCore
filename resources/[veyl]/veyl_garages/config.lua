@@ -3,6 +3,10 @@ GaragesConfig = {
     ParkRadius = 35.0,   -- the "Park in garage" option shows on your vehicles within this distance of a garage
     PaymentMethods = { 'cash', 'bank' },
 
+    -- Shared vehicles: an owner can let other players take a vehicle out of any garage and park it again (they get its keys while it is out).
+    -- Only the owner can sell, trade in, rename or release it from the impound lot. The owner can take the access back at any time.
+    Sharing = { Enabled = true, MaxMembers = 4, NearDistance = 10.0 },
+
     -- Public garages. spawns are tried in order; the first clear one is used.
     -- Coordinates are the standard GTA parking lots used by common garage scripts; adjust if a spot is blocked.
     Garages = {
